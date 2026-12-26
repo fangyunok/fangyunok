@@ -1,12 +1,36 @@
 # fangyunok · 大模型与 Agent 评测
 
-我用 Python 和 Go 做评测工具，关注三个问题。**裁判打得准吗？Agent 真的把事办完了吗？新版本把哪些题做差了？**
+我用 Python 和 Go 做评测工具，最近在研究多轮任务、裁判偏差和检索回归。这里的实验都可以从汇总结果追到具体用例。
 
-[裁判校准](https://github.com/fangyunok/llm-judge-eval)　·　[多轮 Agent 基准](https://github.com/fangyunok/agent-benchmark)　·　[评测工作台](https://github.com/fangyunok/eval-platform)　·　[检索实验](https://github.com/fangyunok/retrieval-eval-lab)
+[Agent Benchmark](https://github.com/fangyunok/agent-benchmark) · [LLM Judge Eval](https://github.com/fangyunok/llm-judge-eval) · [Eval Platform](https://github.com/fangyunok/eval-platform) · [Retrieval Eval Lab](https://github.com/fangyunok/retrieval-eval-lab)
 
-## 一次版本对比 · 总分提高了，能上线吗？
+## 同样的需求，分四轮说会怎样？
 
-同样的 40 道电商题，Qwen 微调后通过了 24 道，比基座多 6 道。把两版回答逐题对齐，会看到 **14 道改善，8 道退步**。其中一道题要求选最便宜的台灯，模型把 89 元说成比 79 元便宜。
+用户说有 3 人开会，助手订了一间只有白板的会议室。下一轮，用户才补充需要视频设备。**工具调用成功，任务却失败了。**
+
+借鉴 [ICLR 2026 杰出论文](https://github.com/fangyunok/eval-platform/blob/main/docs/iclr-2026.md)的实验设计，我把 12 个中文预订任务分别放进 3 种竞争场景。两条本地规则策略只改变下单时机。
+
+| 提问方式 | 知道人数就订 | 收齐条件再订 |
+| --- | ---: | ---: |
+| 一句话说全 | 35/36 | 35/36 |
+| 改写后拼成一条 | 35/36 | 35/36 |
+| 相同内容分四轮说 | 19/36 | 35/36 |
+
+把人数、设备和预算的六种顺序都跑一遍，提前预订时有 **16/36** 个场景会因顺序改变成败。等齐条件后，顺序不再影响结果。仍有一个场景连续两次遇到抢订，用完了重试机会。
+
+[对照两条对话轨迹](https://github.com/fangyunok/agent-benchmark/blob/main/reports/dialogue/report.md) · [查看六种顺序实验](https://github.com/fangyunok/agent-benchmark/blob/main/reports/order/report.md) · [下载五组实验的离线看板](https://github.com/fangyunok/eval-platform/raw/refs/heads/main/reports/explorer.html)
+
+## 换一下位置，裁判还选同一份回答吗？
+
+[LLM Judge Eval](https://github.com/fangyunok/llm-judge-eval/tree/main/mtbench) 复评了 745 组有人工多数意见的 MT-Bench 历史记录。交换答案后，GPT-4 裁判有 107 组判得不一致。把分歧都算平局，人工判平的题多判对 38 组，有明确胜者的题却少判对 27 组。
+
+总体一致率从 75.4% 升到 76.9%。按题号配对重采样，差值的 95% 区间为 −1.07 到 +4.13 个百分点，尚不足以确认稳定提升。
+
+[查看复评报告](https://github.com/fangyunok/llm-judge-eval/blob/main/mtbench/reports/report.md) · [复核第一条回退](https://github.com/fangyunok/llm-judge-eval/blob/main/mtbench/reports/review.jsonl#L1) · [下载离线盲评页](https://github.com/fangyunok/llm-judge-eval/raw/refs/heads/main/review.html)
+
+## [Eval Platform](https://github.com/fangyunok/eval-platform) · 总分提高了，能上线吗？
+
+同样的 40 道电商题，Qwen 微调后有 24 道通过规则评分，比基座多 6 道。把两版回答逐题对齐，会看到 **14 道改善，8 道退步**。其中一道题要求选最便宜的台灯，模型把 89 元说成比 79 元便宜。
 
 [![基座通过 18 题，微调通过 24 题。持续通过 10 题，新增失败 8 题，改善 14 题，持续失败 8 题](assets/shop-flow.svg)](https://github.com/fangyunok/eval-platform/tree/main/examples/shop)
 
@@ -14,30 +38,15 @@
 
 [在工作台复现](https://github.com/fangyunok/eval-platform) · [查看原始回答与误判](https://github.com/fangyunok/eval-platform/tree/main/examples/shop) · [阅读六家 AI 团队的评测方法笔记](https://github.com/fangyunok/eval-platform/blob/main/docs/field-guide.md)
 
-## 两个容易漏掉的失败
-
-**[LLM Judge Eval](https://github.com/fangyunok/llm-judge-eval) · 裁判每次都选第一项。** 同一顺序重复打分很稳定，交换两份回答才发现裁判改选了。用 12 道合成题验证换位检查，再把自己的判决与独立标注对齐，查看一致率、Cohen’s κ 和缺失票数。
-
-[下载离线盲评页](https://github.com/fangyunok/llm-judge-eval/raw/refs/heads/main/review.html) · [查看逐题判决](https://github.com/fangyunok/llm-judge-eval/blob/main/reports/candidate.md)
-
-**[Agent Benchmark](https://github.com/fangyunok/agent-benchmark) · 改一次地址，写了两次订单。** 模拟写入成功后回执丢失，重试时保留原请求号，避免重复操作。12 个售后任务分别跑正常、写前超时和写后丢回执三种场景。改进规则策略后，三个场景都能完成的任务从 4 个增至 11 个。
-
-[对比旧策略](https://github.com/fangyunok/agent-benchmark/blob/main/reports/baseline.traces.jsonl#L27) · [查看改进后的轨迹](https://github.com/fangyunok/agent-benchmark/blob/main/reports/candidate.traces.jsonl#L27) · [接入自己的 Agent](https://github.com/fangyunok/agent-benchmark/blob/main/docs/protocol.md)
-
 ## [Retrieval Eval Lab](https://github.com/fangyunok/retrieval-eval-lab) · 重排改善了哪些查询？
 
-同一批 60 条中英文查询，混合检索加入重排后，前五名命中从 **19 条增至 26 条**。新命中的 7 条里，6 条是英文，只有 1 条是中文。还有 5 条虽然留在前五，名次却下降了。
+在 60 条中英文查询中，加重排后，前五名命中从 **19 条增至 26 条**。新增的 7 条里有 6 条是英文。中文命中率差值的 95% 区间包含零。只看第一名，另有 4 条失去首位，例如 `rq-042` 从第一降到第二。
 
-| 查询组 | 混合检索 | 加入重排 | Hit@5 变化及 95% 区间（百分点） |
-| --- | ---: | ---: | ---: |
-| 英文 | 10/30 | 16/30 | +20.00 [ +6.67, +36.67 ] |
-| 中文 | 9/30 | 10/30 | +3.33 [ 0.00, +10.00 ] |
-
-每个主题各有一条中文和英文查询。将同一主题的查询放在一起，做 5,000 次配对重采样。中文的区间包含 0，还不能确定重排能稳定改善中文检索。可以从两种策略都没命中的 20 条中文查询开始排查。
-
-[逐条看名次变化](https://github.com/fangyunok/retrieval-eval-lab/blob/main/reports/report.md) · [下载离线交互看板](https://github.com/fangyunok/retrieval-eval-lab/raw/refs/heads/main/reports/report.html) · [复核统计方法](https://github.com/fangyunok/retrieval-eval-lab/blob/main/retrieval_eval/metrics.py)
+[逐条看名次](https://github.com/fangyunok/retrieval-eval-lab/blob/main/reports/report.md) · [下载检索看板](https://github.com/fangyunok/retrieval-eval-lab/raw/refs/heads/main/reports/report.html) · [复核统计方法](https://github.com/fangyunok/retrieval-eval-lab/blob/main/retrieval_eval/metrics.py)
 
 ## 工程回归与诊断
+
+[售后 Agent](https://github.com/fangyunok/agent-benchmark) 在订单写入后丢失回执，重试时可能把同一个地址写两次。对照[原始轨迹](https://github.com/fangyunok/agent-benchmark/blob/main/reports/baseline.traces.jsonl#L27)和[复用请求号后的轨迹](https://github.com/fangyunok/agent-benchmark/blob/main/reports/candidate.traces.jsonl#L27)，也可以[接入自己的策略](https://github.com/fangyunok/agent-benchmark/blob/main/docs/protocol.md)。
 
 | 项目 | 检查什么 | 示例 |
 | --- | --- | --- |
