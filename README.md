@@ -1,8 +1,26 @@
-# fangyunok · 大模型与 Agent 评测
+# fangyunok · Coding Agent 评测
 
-我用 Python 和 Go 做评测工具，最近在研究多轮任务、裁判偏差和检索回归。这里的实验都可以从汇总结果追到具体用例。
+我用 Python、JavaScript 和 Go 做编程智能体与大模型评测。最近在研究一个问题，**代码通过了更多测试，用户原来能做的事还都能做吗？**
 
-[Agent Benchmark](https://github.com/fangyunok/agent-benchmark) · [LLM Judge Eval](https://github.com/fangyunok/llm-judge-eval) · [Eval Platform](https://github.com/fangyunok/eval-platform) · [Retrieval Eval Lab](https://github.com/fangyunok/retrieval-eval-lab)
+[下载五组编程实验的离线看板](https://github.com/fangyunok/evaluation-quality-control/raw/refs/heads/main/reports/explorer.html) · [本地评测工作台](https://github.com/fangyunok/eval-platform) · [评测方法笔记](https://github.com/fangyunok/eval-platform/blob/main/docs/field-guide.md)
+
+## 换展后，为什么还能搜到旧标本？
+
+我为虚构的自然博物馆设计了六道编程题，三道从零实现，三道修改已有项目。改进版修好了多语检索和同名去重，却在重建索引时留下旧展签。两版程序都没通过这道题，只有对照每个检查项，才能发现这次退步。
+
+[![六道编程题的检查项从 24/30 提高到 29/30，修复六项，新增一项失败](assets/museum-checks.svg)](https://github.com/fangyunok/rubric-evaluation-engine/blob/main/reports/report.md)
+
+如果每项等权，达到 80% 就放行，这道题刚好过线。把清除旧展签设为必过项后，哪怕加权得分达到 90%，也会被拦下。
+
+| 实验 | 可以复核什么 |
+| --- | --- |
+| [编程验收](https://github.com/fangyunok/coding-agent-benchmark) | [展签索引](https://github.com/fangyunok/coding-agent-benchmark/tree/main/starters/label_index)的任务说明、起始代码和实际检查 |
+| [评分引擎](https://github.com/fangyunok/rubric-evaluation-engine) | [固定程序输出](https://github.com/fangyunok/rubric-evaluation-engine/blob/main/reports/report.md)，改变权重与必过项 |
+| [多轮 Debug](https://github.com/fangyunok/coding-agent-debug-bench) | [逐轮记录](https://github.com/fangyunok/coding-agent-debug-bench/blob/main/reports/candidate.details.json)中，程序一度全过，后续修改又引入错误 |
+| [前端验收](https://github.com/fangyunok/coding-agent-visual-eval) | [四种视口的交互截图](https://github.com/fangyunok/coding-agent-visual-eval/tree/main/reports/shots)，核对筛选、收藏与键盘操作 |
+| [双评质检](https://github.com/fangyunok/evaluation-quality-control) | [有效判断 12/13 一致](https://github.com/fangyunok/evaluation-quality-control/blob/main/reports/audit.md)，为什么只有 2/8 个任务记录合格 |
+
+这五组实验使用原创题目、示例程序、脚本策略和模拟标注，用来验证评测方法。下面还有多轮预订、公开人工偏好数据与检索实验。
 
 ## 同样的需求，分四轮说会怎样？
 

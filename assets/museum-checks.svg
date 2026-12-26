@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="202" viewBox="0 0 760 202" role="img" aria-labelledby="title desc">
+<title id="title">六道编程题的 30 项检查</title>
+<desc id="desc">基线通过 24 项，候选通过 29 项，唯一新增失败出现在展签索引的重建检查。</desc>
+<rect width="760" height="202" rx="15" fill="#f4f6ef"/>
+<g font-family="system-ui,'Microsoft YaHei',sans-serif" font-size="17" font-weight="600" fill="#163e36">
+<text x="177" y="36" text-anchor="middle">借展空档</text>
+<rect x="134" y="58" width="14" height="26" rx="3" fill="#20735d"/>
+<path d="m137 71 3 3 5-6" fill="none" stroke="white" stroke-width="1.6"/>
+<rect x="152" y="58" width="14" height="26" rx="3" fill="#20735d"/>
+<path d="m155 71 3 3 5-6" fill="none" stroke="white" stroke-width="1.6"/>
+<rect x="170" y="58" width="14" height="26" rx="3" fill="#20735d"/>
+<path d="m173 71 3 3 5-6" fill="none" stroke="white" stroke-width="1.6"/>
+<rect x="188" y="58" width="14" height="26" rx="3" fill="#20735d"/>
+<path d="m191 71 3 3 5-6" fill="none" stroke="white" stroke-width="1.6"/>
+<rect x="206" y="58" width="14" height="26" rx="3" fill="#20735d"/>
+<path d="m209 71 3 3 5-6" fill="none" stroke="white" stroke-width="1.6"/>
+<rect x="134" y="101" width="14" height="26" rx="3" fill="#20735d"/>
+<path d="m137 114 3 3 5-6" fill="none" stroke="white" stroke-width="1.6"/>
+<rect x="152" y="101" width="14" height="26" rx="3" fill="#20735d"/>
+<path d="m155 114 3 3 5-6" fill="none" stroke="white" stroke-width="1.6"/>
+<rect x="170" y="101" width="14" height="26" rx="3" fill="#20735d"/>
+<path d="m173 114 3 3 5-6" fill="none" stroke="white" stroke-width="1.6"/>
+<rect x="188" y="101" width="14" height="26" rx="3" fill="#20735d"/>
+<path d="m191 114 3 3 5-6" fill="none" stroke="white" stroke-width="1.6"/>
+<rect x="206" y="101" width="14" height="26" rx="3" fill="#20735d"/>
+<path d="m209 114 3 3 5-6" fill="none" stroke="white" stroke-width="1.6"/>
+<text x="280" y="36" text-anchor="middle">客流峰值</text>
+<rect x="237" y="58" width="14" height="26" rx="3" fill="#20735d"/>
+<path d="m240 71 3 3 5-6" fill="none" stroke="white" stroke-width="1.6"/>
+<rect x="255" y="58" width="14" height="26" rx="3" fill="#20735d"/>
+<path d="m258 71 3 3 5-6" fill="none" stroke="white" stroke-width="1.6"/>
+<rect x="273" y="58" width="14" height="26" rx="3" fill="#e6a980"/>
+<path d="m277 68 6 6m0-6-6 6" stroke="#722e17" stroke-width="1.8"/>
+<rect x="291" y="58" width="14" height="26" rx="3" fill="#e6a980"/>
+<path d="m295 68 6 6m0-6-6 6" stroke="#722e17" stroke-width="1.8"/>
+<rect x="309" y="58" width="14" height="26" rx="3" fill="#20735d"/>
+<path d="m312 71 3 3 5-6" fill="none" stroke="white" stroke-width="1.6"/>
+<rect x="237" y="101" width="14" height="26" rx="3" fill="#20735d"/>
+<path d="m240 114 3 3 5-6" fill="none" stroke="white" stroke-width="1.6"/>
+<rect x="255" y="101" width="14" height="26" rx="3" fill="#20735d"/>
+<path d="m258 114 3 3 5-6" fill="none" stroke="white" stroke-width="1.6"/>
+<rect x="273" y="101" width="14" height="26" rx="3" fill="#20735d"/>
+<path d="m276 114 3 3 5-6" fill="none" stroke="white" stroke-width="1.6"/>
+<rect x="291" y="101" width="14" height="26" rx="3" fill="#20735d"/>
+<path d="m294 114 3 3 5-6" fill="none" stroke="white" stroke-width="1.6"/>
+<rect x="309" y="101" width="14" height="26" rx="3" fill="#20735d"/>
+<path d="m312 114 3 3 5-6" fill="none" stroke="white" stroke-width="1.6"/>
+<text x="383" y="36" text-anchor="middle">标本装盘</text>
+<rect x="340" y="58" width="14" height="26" rx="3" fill="#20735d"/>
+<path d="m343 71 3 3 5-6" fill="none" stroke="white" stroke-width="1.6"/>
+<rect x="358" y="58" width="14" height="26" rx="3" fill="#20735d"/>
+<path d="m361 71 3 3 5-6" fill="none" stroke="white" stroke-width="1.6"/>
+<rect x="376" y="58" width="14" height="26" rx="3" fill="#e6a980"/>
+<path d="m380 68 6 6m0-6-6 6" stroke="#722e17" stroke-width="1.8"/>
+<rect x="394" y="58" width="14" height="26" rx="3" fill="#20735d"/>
+<path d="m397 71 3 3 5-6" fill="none" stroke="white" stroke-width="1.6"/>
+<rect x="412" y="58" width="14" height="26" rx="3" fill="#20735d"/>
+<path d="m415 71 3 3 5-6" fill="none" stroke="white" stroke-width="1.6"/>
+<rect x="340" y="101" width="14" height="26" rx="3" fill="#20735d"/>
+<path d="m343 114 3 3 5-6" fill="none" stroke="white" stroke-width="1.6"/>
+<rect x="358" y="101" width="14" height="26" rx="3" fill="#20735d"/>
+<path d="m361 114 3 3 5-6" fill="none" stroke="white" stroke-width="1.6"/>
+<rect x="376" y="101" width="14" height="26" rx="3" fill="#20735d"/>
+<path d="m379 114 3 3 5-6" fill="none" stroke="white" stroke-width="1.6"/>
+<rect x="394" y="101" width="14" height="26" rx="3" fill="#20735d"/>
+<path d="m397 114 3 3 5-6" fill="none" stroke="white" stroke-width="1.6"/>
+<rect x="412" y="101" width="14" height="26" rx="3" fill="#20735d"/>
+<path d="m415 114 3 3 5-6" fill="none" stroke="white" stroke-width="1.6"/>
+<text x="486" y="36" text-anchor="middle">开放日历</text>
+<rect x="443" y="58" width="14" height="26" rx="3" fill="#20735d"/>
+<path d="m446 71 3 3 5-6" fill="none" stroke="white" stroke-width="1.6"/>
+<rect x="461" y="58" width="14" height="26" rx="3" fill="#20735d"/>
+<path d="m464 71 3 3 5-6" fill="none" stroke="white" stroke-width="1.6"/>
+<rect x="479" y="58" width="14" height="26" rx="3" fill="#20735d"/>
+<path d="m482 71 3 3 5-6" fill="none" stroke="white" stroke-width="1.6"/>
+<rect x="497" y="58" width="14" height="26" rx="3" fill="#e6a980"/>
+<path d="m501 68 6 6m0-6-6 6" stroke="#722e17" stroke-width="1.8"/>
+<rect x="515" y="58" width="14" height="26" rx="3" fill="#20735d"/>
+<path d="m518 71 3 3 5-6" fill="none" stroke="white" stroke-width="1.6"/>
+<rect x="443" y="101" width="14" height="26" rx="3" fill="#20735d"/>
+<path d="m446 114 3 3 5-6" fill="none" stroke="white" stroke-width="1.6"/>
+<rect x="461" y="101" width="14" height="26" rx="3" fill="#20735d"/>
+<path d="m464 114 3 3 5-6" fill="none" stroke="white" stroke-width="1.6"/>
+<rect x="479" y="101" width="14" height="26" rx="3" fill="#20735d"/>
+<path d="m482 114 3 3 5-6" fill="none" stroke="white" stroke-width="1.6"/>
+<rect x="497" y="101" width="14" height="26" rx="3" fill="#20735d"/>
+<path d="m500 114 3 3 5-6" fill="none" stroke="white" stroke-width="1.6"/>
+<rect x="515" y="101" width="14" height="26" rx="3" fill="#20735d"/>
+<path d="m518 114 3 3 5-6" fill="none" stroke="white" stroke-width="1.6"/>
+<text x="589" y="36" text-anchor="middle">展签索引</text>
+<rect x="546" y="58" width="14" height="26" rx="3" fill="#20735d"/>
+<path d="m549 71 3 3 5-6" fill="none" stroke="white" stroke-width="1.6"/>
+<rect x="564" y="58" width="14" height="26" rx="3" fill="#e6a980"/>
+<path d="m568 68 6 6m0-6-6 6" stroke="#722e17" stroke-width="1.8"/>
+<rect x="582" y="58" width="14" height="26" rx="3" fill="#20735d"/>
+<path d="m585 71 3 3 5-6" fill="none" stroke="white" stroke-width="1.6"/>
+<rect x="600" y="58" width="14" height="26" rx="3" fill="#e6a980"/>
+<path d="m604 68 6 6m0-6-6 6" stroke="#722e17" stroke-width="1.8"/>
+<rect x="618" y="58" width="14" height="26" rx="3" fill="#20735d"/>
+<path d="m621 71 3 3 5-6" fill="none" stroke="white" stroke-width="1.6"/>
+<rect x="546" y="101" width="14" height="26" rx="3" fill="#20735d"/>
+<path d="m549 114 3 3 5-6" fill="none" stroke="white" stroke-width="1.6"/>
+<rect x="564" y="101" width="14" height="26" rx="3" fill="#20735d"/>
+<path d="m567 114 3 3 5-6" fill="none" stroke="white" stroke-width="1.6"/>
+<rect x="582" y="101" width="14" height="26" rx="3" fill="#20735d"/>
+<path d="m585 114 3 3 5-6" fill="none" stroke="white" stroke-width="1.6"/>
+<rect x="600" y="101" width="14" height="26" rx="3" fill="#20735d"/>
+<path d="m603 114 3 3 5-6" fill="none" stroke="white" stroke-width="1.6"/>
+<rect x="618" y="101" width="14" height="26" rx="3" fill="#e6a980"/>
+<path d="m622 111 6 6m0-6-6 6" stroke="#722e17" stroke-width="1.8"/>
+<text x="692" y="36" text-anchor="middle">借展预约</text>
+<rect x="649" y="58" width="14" height="26" rx="3" fill="#20735d"/>
+<path d="m652 71 3 3 5-6" fill="none" stroke="white" stroke-width="1.6"/>
+<rect x="667" y="58" width="14" height="26" rx="3" fill="#20735d"/>
+<path d="m670 71 3 3 5-6" fill="none" stroke="white" stroke-width="1.6"/>
+<rect x="685" y="58" width="14" height="26" rx="3" fill="#20735d"/>
+<path d="m688 71 3 3 5-6" fill="none" stroke="white" stroke-width="1.6"/>
+<rect x="703" y="58" width="14" height="26" rx="3" fill="#20735d"/>
+<path d="m706 71 3 3 5-6" fill="none" stroke="white" stroke-width="1.6"/>
+<rect x="721" y="58" width="14" height="26" rx="3" fill="#20735d"/>
+<path d="m724 71 3 3 5-6" fill="none" stroke="white" stroke-width="1.6"/>
+<rect x="649" y="101" width="14" height="26" rx="3" fill="#20735d"/>
+<path d="m652 114 3 3 5-6" fill="none" stroke="white" stroke-width="1.6"/>
+<rect x="667" y="101" width="14" height="26" rx="3" fill="#20735d"/>
+<path d="m670 114 3 3 5-6" fill="none" stroke="white" stroke-width="1.6"/>
+<rect x="685" y="101" width="14" height="26" rx="3" fill="#20735d"/>
+<path d="m688 114 3 3 5-6" fill="none" stroke="white" stroke-width="1.6"/>
+<rect x="703" y="101" width="14" height="26" rx="3" fill="#20735d"/>
+<path d="m706 114 3 3 5-6" fill="none" stroke="white" stroke-width="1.6"/>
+<rect x="721" y="101" width="14" height="26" rx="3" fill="#20735d"/>
+<path d="m724 114 3 3 5-6" fill="none" stroke="white" stroke-width="1.6"/>
+<text x="18" y="77">基线　24/30</text>
+<text x="18" y="120">候选　29/30</text>
+<path d="M20 147H740" stroke="#cad7cb"/>
+<text x="20" y="180" font-size="16">每格一项检查　　通过 24 → 29　　修复 6 项</text>
+<text x="736" y="180" text-anchor="end" font-size="16" fill="#983c14">新增失败 1 项 · 展签重建</text>
+</g></svg>
