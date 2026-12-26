@@ -1,6 +1,28 @@
-# fangyunok · Agent 与 RAG 评测
+# fangyunok · 大模型与 Agent 评测
 
-我用 Python 和 Go 开发智能体应用，最近主要做检索评测、工具调用回归测试和失败分析。下面的实验可以从汇总指标追到单条用例，查看哪些任务得到改善，哪些出现了回退。
+我用 Python 和 Go 做评测工具，关注三个问题。**裁判打得准吗？Agent 真的把事办完了吗？新版本把哪些题做差了？**
+
+[裁判校准](https://github.com/fangyunok/llm-judge-eval)　·　[多轮 Agent 基准](https://github.com/fangyunok/agent-benchmark)　·　[评测工作台](https://github.com/fangyunok/eval-platform)　·　[检索实验](https://github.com/fangyunok/retrieval-eval-lab)
+
+## 一次版本对比 · 总分提高了，能上线吗？
+
+同样的 40 道电商题，Qwen 微调后通过了 24 道，比基座多 6 道。把两版回答逐题对齐，会看到 **14 道改善，8 道退步**。其中一道题要求选最便宜的台灯，模型把 89 元说成比 79 元便宜。
+
+[![基座通过 18 题，微调通过 24 题。持续通过 10 题，新增失败 8 题，改善 14 题，持续失败 8 题](assets/shop-flow.svg)](https://github.com/fangyunok/eval-platform/tree/main/examples/shop)
+
+这些数字来自历史回答的规则评分。抽查还发现，基座曾把 480 元的商品推荐给预算只有 400 元的人，评分器却判通过。下一步要同时复核回答和评分规则。
+
+[在工作台复现](https://github.com/fangyunok/eval-platform) · [查看原始回答与误判](https://github.com/fangyunok/eval-platform/tree/main/examples/shop) · [阅读六家 AI 团队的评测方法笔记](https://github.com/fangyunok/eval-platform/blob/main/docs/field-guide.md)
+
+## 两个容易漏掉的失败
+
+**[LLM Judge Eval](https://github.com/fangyunok/llm-judge-eval) · 裁判每次都选第一项。** 同一顺序重复打分很稳定，交换两份回答才发现裁判改选了。用 12 道合成题验证换位检查，再把自己的判决与独立标注对齐，查看一致率、Cohen’s κ 和缺失票数。
+
+[下载离线盲评页](https://github.com/fangyunok/llm-judge-eval/raw/refs/heads/main/review.html) · [查看逐题判决](https://github.com/fangyunok/llm-judge-eval/blob/main/reports/candidate.md)
+
+**[Agent Benchmark](https://github.com/fangyunok/agent-benchmark) · 改一次地址，写了两次订单。** 模拟写入成功后回执丢失，重试时保留原请求号，避免重复操作。12 个售后任务分别跑正常、写前超时和写后丢回执三种场景。改进规则策略后，三个场景都能完成的任务从 4 个增至 11 个。
+
+[对比旧策略](https://github.com/fangyunok/agent-benchmark/blob/main/reports/baseline.traces.jsonl#L27) · [查看改进后的轨迹](https://github.com/fangyunok/agent-benchmark/blob/main/reports/candidate.traces.jsonl#L27) · [接入自己的 Agent](https://github.com/fangyunok/agent-benchmark/blob/main/docs/protocol.md)
 
 ## [Retrieval Eval Lab](https://github.com/fangyunok/retrieval-eval-lab) · 重排改善了哪些查询？
 
@@ -15,7 +37,7 @@
 
 [逐条看名次变化](https://github.com/fangyunok/retrieval-eval-lab/blob/main/reports/report.md) · [下载离线交互看板](https://github.com/fangyunok/retrieval-eval-lab/raw/refs/heads/main/reports/report.html) · [复核统计方法](https://github.com/fangyunok/retrieval-eval-lab/blob/main/retrieval_eval/metrics.py)
 
-## 评测工具
+## 工程回归与诊断
 
 | 项目 | 检查什么 | 示例 |
 | --- | --- | --- |
